@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plantillas DIGI — David</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #222638;
+    --border: #2d3148;
+    --accent: #4f6ef7;
+    --accent2: #22c5a0;
+    --text: #e8eaf0;
+    --text2: #9096b8;
+    --text3: #555c7a;
+    --quick-bg: #1e2235;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { font-size: 16px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .search-wrap { flex: 1; max-width: 420px; position: relative; }
+  .search-wrap input {
+    width: 100%; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); font-family: 'Inter', sans-serif;
+    font-size: 13px; padding: 9px 36px 9px 12px; outline: none; transition: border-color .2s;
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap input::placeholder { color: var(--text3); }
+  .search-icon { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 14px; pointer-events: none; }
+  .header-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .lang-btn { padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: transparent; color: var(--text2); font-size: 12px; font-family: 'Inter', sans-serif; cursor: pointer; transition: all .15s; }
+  .lang-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(79,110,247,.1); }
+  .lang-btn:hover:not(.active) { border-color: var(--text2); color: var(--text); }
+  .stats { font-size: 11px; color: var(--text3); white-space: nowrap; }
+
+  /* QUICK ACCESS */
+  .quick-bar {
+    background: var(--quick-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .quick-label { font-size: 10px; font-weight: 600; color: var(--text3); letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+  .quick-btn {
+    padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text); font-size: 12px;
+    font-family: 'Inter', sans-serif; cursor: pointer; transition: all .15s;
+    white-space: nowrap;
+  }
+  .quick-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(79,110,247,.08); }
+  .quick-btn.copied { border-color: var(--accent2); color: var(--accent2); background: rgba(34,197,160,.08); }
+
+  /* LAYOUT */
+  .main { display: flex; height: calc(100vh - 109px); overflow: hidden; }
+
+  /* SIDEBAR */
+  aside {
+    width: 210px; min-width: 210px; background: var(--surface);
+    border-right: 1px solid var(--border); overflow-y: auto; padding: 10px 6px;
+  }
+  .cat-section-label { font-size: 9px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text3); padding: 10px 8px 4px; }
+  .cat-btn {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; padding: 7px 10px; border-radius: 7px; border: none;
+    background: transparent; color: var(--text2); font-size: 12px;
+    font-family: 'Inter', sans-serif; cursor: pointer; text-align: left; transition: all .15s; gap: 6px;
+  }
+  .cat-btn:hover { background: var(--surface2); color: var(--text); }
+  .cat-btn.active { background: rgba(79,110,247,.15); color: var(--accent); }
+  .cat-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cat-badge { background: var(--surface2); border-radius: 4px; font-size: 10px; padding: 1px 5px; color: var(--text3); flex-shrink: 0; }
+  .cat-btn.active .cat-badge { background: rgba(79,110,247,.2); color: var(--accent); }
+
+  /* CONTENT */
+  .content { flex: 1; overflow-y: auto; padding: 18px 20px; }
+  .section-header { font-size: 12px; font-weight: 600; color: var(--text2); letter-spacing: .5px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .section-header .cnt { background: var(--surface2); border-radius: 4px; padding: 1px 6px; font-size: 10px; color: var(--text3); }
+
+  /* CARDS */
+  .cards { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 14px; cursor: pointer; transition: all .15s; position: relative;
+  }
+  .card:hover { border-color: var(--accent); background: var(--surface2); transform: translateY(-1px); box-shadow: 0 3px 16px rgba(79,110,247,.1); }
+  .card.copied { border-color: var(--accent2); background: rgba(34,197,160,.04); }
+  .card-top { display: flex; align-items: flex-start; gap: 10px; }
+  .card-tag {
+    font-size: 9px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+    padding: 3px 7px; border-radius: 4px; flex-shrink: 0; margin-top: 1px;
+  }
+  .card-tag.es { background: rgba(79,110,247,.15); color: var(--accent); }
+  .card-tag.en { background: rgba(34,197,160,.15); color: var(--accent2); }
+  .card-label { font-size: 10px; font-weight: 600; color: var(--text3); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .5px; }
+  .card-text { font-size: 12.5px; line-height: 1.65; color: var(--text); flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+  .card.expanded .card-text { -webkit-line-clamp: unset; }
+  .card-footer { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 8px; }
+  .btn-sm { display: flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface2); color: var(--text2); font-size: 11px; font-family: 'Inter', sans-serif; cursor: pointer; transition: all .15s; }
+  .btn-sm:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-sm.ok { border-color: var(--accent2); color: var(--accent2); background: rgba(34,197,160,.08); }
+
+  /* EMPTY */
+  .empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; color: var(--text3); gap: 10px; text-align: center; }
+  .empty .ico { font-size: 36px; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--accent2); color: #0f1117; font-size: 12px; font-weight: 700; padding: 9px 16px; border-radius: 7px; opacity: 0; transform: translateY(8px); transition: all .2s; pointer-events: none; z-index: 999; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  mark { background: rgba(79,110,247,.3); color: var(--text); border-radius: 2px; padding: 0 1px; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+  @media (max-width: 650px) { aside { display: none; } .quick-bar { overflow-x: auto; flex-wrap: nowrap; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⚡ DIGI Templates</div>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Buscar plantilla… / Search…" autocomplete="off">
+    <span class="search-icon">🔍</span>
+  </div>
+  <div class="header-right">
+    <button class="lang-btn active" data-lang="all" onclick="setLang('all',this)">Todos</button>
+    <button class="lang-btn" data-lang="es" onclick="setLang('es',this)">🇪🇸 ES</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en',this)">🇬🇧 EN</button>
+    <span class="stats" id="stats"></span>
+  </div>
+</header>
+
+<div class="quick-bar" id="quickBar"></div>
+
+<div class="main">
+  <aside id="sidebar"></aside>
+  <div class="content" id="content"></div>
+</div>
+
+<div class="toast" id="toast">✓ Copiado</div>
+
+<script>
+const QUICK = [
+  { label: "👋 Saludo", text: "\u00a1Hola! \ud83d\udc4bSoy David. \u00bfEn qu\u00e9 puedo ayudarte?", lang: "es" },
+  { label: "🤔 ¿Sigues?", text: "\u00bfSigues conmigo? \ud83e\udd14", lang: "es" },
+  { label: "📞 No llamadas", text: "por este canal no podemos emitir llamadas, pero que puedes dejarnos el n\u00famero de tel\u00e9fono en este enlace: https://www.digimobil.es/tellamamos y un compa\u00f1ero le llamar\u00e1 cuanto antes para ayudarle con la gesti\u00f3n telef\u00f3nicamente.", lang: "es" },
+  { label: "👤 ¿Titular?", text: "\u00bfEres el titular del servicio?", lang: "es" },
+  { label: "🙋 ¿Tu nombre?", text: "Comprendo, \u00bfcu\u00e1l es tu nombre, para dirigirme a ti?", lang: "es" }
+];
+
+const CATS = [
+  {
+    id: "politica", icon: "📋", label: "Política", items: [
+      { label: "PS Pospago", lang: "es", text: "Para poder revisarlo correctamente, y por tu seguridad \ud83d\udd10, vamos a confirmar los siguientes datos:\n\u00bfEres el titular de los servicios contratados? (S\u00ed/No)\n\ud83d\udcf1 N\u00famero de m\u00f3vil contratado o \ud83c\udfe0 direcci\u00f3n de instalaci\u00f3n de la fibra.\n\ud83d\udc6b\ud83c\udffc Nombre y apellidos del titular del contrato.\n\ud83d\udd22 Documento de identidad.\n\ud83d\udd24 \u00daltimos 4 d\u00edgitos de la cuenta bancaria." },
+      { label: "PS Prepago", lang: "es", text: "Para poder ayudarte con tu consulta y por tu seguridad \ud83d\udd10, es necesario que me confirmes los siguientes datos del titular:\n\u00bfEres el titular del servicio? (S\u00ed/No)\n\ud83d\udc6b\ud83c\udffc Nombres y apellidos del titular.\n\ud83d\udd22 Documento de identidad.\n\ud83d\udcf1 N\u00famero de tel\u00e9fono m\u00f3vil.\n\ud83d\udcc6 Mes en el que se realiz\u00f3 la \u00faltima recarga.\n\ud83d\udcb3 Importe de la \u00faltima recarga." },
+      { label: "PS Empresa", lang: "es", text: "Para poder ayudarte con tu consulta y por tu seguridad \ud83d\udd10, es necesario que me confirmes los siguientes datos:\n\u00bfEres el representante legal o administrador de la empresa? (S\u00ed/No)\n\ud83d\udc6b\ud83c\udffc Nombres y apellidos del representante legal.\n\ud83d\udd22 Documento de identidad del representante legal.\n\ud83d\udcf1 N\u00famero de m\u00f3vil contratado o \ud83c\udfe0 direcci\u00f3n de instalaci\u00f3n de la fibra.\n\ud83d\udd24 Nombre de la empresa.\n\ud83d\udcdc NIF de la empresa." },
+      { label: "PS KO", lang: "es", text: "Para poder continuar con la gesti\u00f3n, necesitamos realizar la verificaci\u00f3n de seguridad completa.\nLos datos facilitados hasta el momento no son suficientes.\nDIGI requiere obligatoriamente los 4 \u00faltimos d\u00edgitos de la cuenta bancaria asociada a la l\u00ednea para confirmar la identidad del titular.\nSin esta informaci\u00f3n, no es posible acceder ni realizar cambios en la cuenta." }
+    ]
+  },
+  {
+    id: "despedidas", icon: "👋", label: "Despedidas", items: [
+      { label: "Ausente", lang: "es", text: "\u00a1Uy! Parece que te has ido. Gracias por utilizar nuestro chat. Si tienes otra consulta estaremos encantados de ayudarte de lunes a domingo de 08:00 - 23:00 h. Recuerda que tambi\u00e9n puedes gestionar tus productos a trav\u00e9s de Mi DIGI: midigi.digimobil.es. \u00a1Hasta pronto! Nos encantar\u00eda que respondieras una breve encuesta para mejorar nuestro servicio. \ud83d\udcdd" },
+      { label: "Sin m\u00e1s consultas", lang: "es", text: "Si no tienes m\u00e1s consultas, gracias por utilizar nuestro chat. Recuerda que estaremos encantados de ayudarte de lunes a domingo de 08:00 - 23:00 h. Si lo necesitas, tambi\u00e9n puedes gestionar tus productos a trav\u00e9s de Mi DIGI: midigi.digimobil.es. \u00a1Hasta pronto! Nos encantar\u00eda que respondieras una breve encuesta para mejorar nuestro servicio. \ud83d\udcdd" }
+    ]
+  },
+  {
+    id: "esperas", icon: "⏳", label: "Esperas", items: [
+      { label: "Informar espera", lang: "es", text: "Espera un momento, por favor, que voy a comprobar los datos. Vuelvo enseguida. \ud83d\udd52" },
+      { label: "Informar espera 2", lang: "es", text: "Dame un momento para mirarlo, enseguida te confirmo. \ud83d\udd52" },
+      { label: "Durante la espera", lang: "es", text: "Sigo comprobando tus datos, enseguida estoy contigo." },
+      { label: "Agradecer espera", lang: "es", text: "Gracias por mantenerte a la espera \u23f3," },
+      { label: "Disponibilidad", lang: "es", text: "\u00bfPuedo asistirte con algo adicional?" },
+      { label: "Otra consulta 1", lang: "es", text: "\u00bfTienes alguna otra consulta? \ud83d\ude42" },
+      { label: "Otra consulta 2", lang: "es", text: "Si necesitas ayuda con alguna otra consulta, ind\u00edcame y estar\u00e9 encantado de ayudarte. \ud83d\udcde" }
+    ]
+  },
+  {
+    id: "fibra", icon: "🌐", label: "Incidencia Fibra / N2", items: [
+      { label: "\u00bfEst\u00e1s en domicilio?", lang: "es", text: "\u00bfPuedes confirmarme si en este momento te encuentras en tu domicilio? \ud83c\udfe0" },
+      { label: "Transferir N2", lang: "es", text: "para ayudarte con tu consulta, debemos hacer unas pruebas con tus equipos de fibra. Para ello necesitamos que est\u00e9s en tu domicilio en ese momento. En cuanto est\u00e9s disponible all\u00ed, ll\u00e1manos al 1200 (desde la red DIGI) o al 919 120 120 (desde otro operador) y te guiaremos con las pruebas necesarias." },
+      { label: "Transferir compa\u00f1ero", lang: "es", text: "Para dar una mejor respuesta a tu consulta voy a transferir la conversaci\u00f3n a mi compa\u00f1ero. \ud83d\ude42 \u00a1Que tengas un buen d\u00eda! \ud83d\udc99" }
+    ]
+  },
+  {
+    id: "puk", icon: "🔐", label: "PUK", items: [
+      { label: "PUK Prepago", lang: "es", text: "Puedes consultar tu c\u00f3digo PUK accediendo a tu \u00c1rea de Cliente en Mi DIGI | Inicio | Servicios | Ver c\u00f3digo PUK.\nSi prefieres que te lo facilitemos por este canal, por tu seguridad \ud83d\udd10, es necesario que me confirmes los siguientes datos del titular:\n\u00bfEres el titular del servicio? (S\u00ed/No)\n\ud83d\udc6b\ud83c\udffc Nombres y apellidos completos.\n\ud83d\udd22 Documento de identidad.\n\ud83d\udcf1 N\u00famero de tel\u00e9fono m\u00f3vil.\n\ud83d\udcc6 Mes en el que se realiz\u00f3 la \u00faltima recarga.\n\ud83d\udcb3 Importe de la \u00faltima recarga." },
+      { label: "PUK Pospago", lang: "es", text: "Puedes consultar tu c\u00f3digo PUK accediendo a tu \u00c1rea de Cliente en Mi DIGI | Inicio | Servicios | Ver c\u00f3digo PUK.\nSi prefieres que te lo facilitemos por este canal, por tu seguridad \ud83d\udd10, es necesario que me confirmes los siguientes datos del titular:\n\u00bfEres el titular del servicio? (S\u00ed/No)\n\ud83d\udc6b\ud83c\udffc Nombres y apellidos completos.\n\ud83d\udd22 Documento de identidad.\n\ud83d\udcf1 N\u00famero de tel\u00e9fono m\u00f3vil.\n\ud83d\udd24 \u00daltimos 4 d\u00edgitos de la cuenta bancaria." },
+      { label: "Dar PUK", lang: "es", text: "Muchas gracias por la espera \u23f3. El PUK de tu l\u00ednea es 12781868. Cuando lo introduzcas, el tel\u00e9fono te pedir\u00e1 que generes un nuevo c\u00f3digo PIN de 4 d\u00edgitos, este nuevo c\u00f3digo no puede ser 0000 ni 1234, y tampoco puedes usar ning\u00fan c\u00f3digo PIN que hayas usado con anterioridad. Te pedir\u00e1 repetir este nuevo c\u00f3digo PIN que elijas dos veces para confirmarlo. \u00bfTe puedo ayudar con otra consulta o duda? \ud83d\ude42" }
+    ]
+  },
+  {
+    id: "movil", icon: "📱", label: "Incidencia M\u00f3vil", items: [
+      { label: "Solicitar modelo", lang: "es", text: "\u00bfMe indicas, por favor, el modelo de tu tel\u00e9fono y el n\u00famero de la l\u00ednea para poder enviarte la configuraci\u00f3n correcta? \ud83d\udcf1" },
+      { label: "Indicar n\u00famero", lang: "es", text: "Comprendo, ind\u00edcame el n\u00famero de tel\u00e9fono que no te funciona para revisarlo \ud83d\udd0d" },
+      { label: "Datos del problema", lang: "es", text: "Para poder ayudarte mejor, necesito que me confirmes lo siguiente:\n\ud83d\udcf1 \u00bfQu\u00e9 modelo de m\u00f3vil tienes?\n\ud83d\udcf6 \u00bfTienes los datos m\u00f3viles activados?\n\ud83c\udf0d \u00bfEst\u00e1 activada la itinerancia de datos?\n\u2708\ufe0f \u00bfHas viajado recientemente?" },
+      { label: "Compartir datos", lang: "es", text: "Entra en ajustes \u2192 datos m\u00f3viles \u2192 red de datos m\u00f3viles \u2192 borra los ajustes del operador \u2192 desliza por la pantalla hacia abajo y, en la casilla \"punto de acceso personal\", en punto de acceso pones internet.digimobil.es, en \"nombre de usuario\" debes poner DIGI y, en \"contrase\u00f1a\" pones digi. Para finalizar, vuelves atr\u00e1s dos veces, sin tocar nada m\u00e1s y sin activar los ajustes del operador. Comprueba que en el men\u00fa de los ajustes de tu m\u00f3vil, debajo de \"datos m\u00f3viles\", ya te aparezca el punto de acceso personal." },
+      { label: "Config. Android", lang: "es", text: "Si tu tel\u00e9fono no detecta la red, debes conectarla de modo manual siguiendo estos pasos:\n\u2014 Ve a Configuraci\u00f3n o Ajustes.\n\u2014 Selecciona Conexiones inal\u00e1mbricas o M\u00e1s o Red e Internet.\n\u2014 Presiona la opci\u00f3n de Redes m\u00f3viles o Red M\u00f3vil.\n\u2014 Operadores de red.\n\u2014 B\u00fasqueda Manual. Cuando el equipo encuentre redes, selecciona la red de \"Digi.mobil\" o \"Movistar\"." },
+      { label: "Red manual iPhone", lang: "es", text: "Si tu tel\u00e9fono no detecta la red, debes conectarla de modo manual siguiendo estos pasos:\n\u2014 Pulsa Ajustes.\n\u2014 Pulsa Datos m\u00f3viles.\n\u2014 Pulsa Selecci\u00f3n de red.\n\u2014 Pulsa el indicador junto a \"Autom\u00e1tica\" para desactivar la selecci\u00f3n autom\u00e1tica de red.\n\u2014 Cuando el equipo encuentre redes, selecciona la red de \"Digi.mobil\" o \"Movistar\"." },
+      { label: "Test velocidad", lang: "es", text: "vamos a comprobar la velocidad, env\u00edame una captura de pantalla con el resultado del test de velocidad que vas a hacer en esta p\u00e1gina:\ud83d\udc49https://www.digimobil.es/test-de-velocidad." },
+      { label: "No funcionan llamadas", lang: "es", text: "Vamos a hacer unas comprobaciones:\n1\ufe0f\u20e3 \u00bfCu\u00e1ntas rayas de cobertura tienes?\n2\ufe0f\u20e3 \u00bfTe da alg\u00fan error?\n3\ufe0f\u20e3 Marca #31# + n\u00famero y tecla de llamada\n4\ufe0f\u20e3 Marca #002# y tecla de llamada para restablecer desv\u00edos." },
+      { label: "APN no navega Android", lang: "es", text: "Vamos a revisar el punto de acceso del m\u00f3vil:\nAjustes > Redes m\u00f3viles/Conexiones > APN > A\u00f1adir nuevo\n\ud83d\udcdd Nombre: DIGI\n\ud83c\udf10 APN: internet.digimobil.es\n\ud83d\udc64 Usuario: digi\n\ud83d\udd11 Contrase\u00f1a: digi\n\ud83d\udcbe Guarda los cambios y \ud83d\udd01 reinicia el tel\u00e9fono." },
+      { label: "APN no navega iPhone", lang: "es", text: "1\ufe0f\u20e3 Ajustes > Datos m\u00f3viles > Opciones\n2\ufe0f\u20e3 Activa la itinerancia de datos\n3\ufe0f\u20e3 Vuelve a Datos m\u00f3viles > Red de datos m\u00f3viles\n\ud83d\udce5 Punto de acceso: internet.digimobil.es\n\ud83d\udc64 Nombre de usuario: DIGI\n\ud83d\udd10 Contrase\u00f1a: digi\n\ud83d\udcf3 Vuelve hacia atr\u00e1s sin tocar otras opciones\n\ud83d\udd01 En algunos casos es necesario reiniciar el m\u00f3vil" },
+      { label: "Cobertura", lang: "es", text: "\ud83d\udccd \u00bfEn qu\u00e9 zona te encuentras?\n\ud83d\udcde \u00bfPuedes realizar o recibir llamadas?\n\ud83d\udccc \u00bfTe ocurre siempre en la misma zona?" },
+      { label: "Operadores de red", lang: "es", text: "Gracias por la espera, tienes que realizar la siguiente configuraci\u00f3n:\n1. Ajustes > Redes m\u00f3viles > Operadores de red\n2. \ud83d\udd04 Desactiva selecci\u00f3n autom\u00e1tica\n3. Espera a que cargue y selecciona el operador\n\u2708\ufe0f Activa modo avi\u00f3n unos segundos y des\u00e1ctivalo." },
+      { label: "Modo avi\u00f3n", lang: "es", text: "Activa modo avi\u00f3n unos segundos y des\u00e1ctivalo. Tambi\u00e9n prueba a llamar poniendo 0034 antes del numero al que vas a llamar. Con esto deberia funcionar nuevamente. \u00bfTe puedo ayudar con algo mas?" },
+      { label: "Change IMSI Android", lang: "es", text: "Por favor busca en el men\u00fa principal, donde est\u00e1n todas las aplicaciones una que el icono sea una tarjeta SIM, se llama digi.mobil, digisim o herramienta sim. Entras y seleccionas RETEA/RED y luego pulsa sobre Digi.Mobil ES!. El m\u00f3vil deber\u00eda de coger cobertura al momento, en caso contrario entra en Ajustes - Conexiones - Redes m\u00f3viles - Modo de red (seleccionas 3G) y luego en Operadores de red desactivado el autom\u00e1tico para que busque la red manual y te conectas a: DIGI 3g o Movistar." },
+      { label: "Change IMSI iPhone", lang: "es", text: "Bien, entra en Ajustes-datos m\u00f3viles y en opciones verifica que tengas la Itinerancia de datos o roaming de datos encendida y el tipo de red lo cambias a 3G. Ah\u00ed mismo en datos m\u00f3viles entras en Aplicaci\u00f3n SIM - RETEA/RED y luego pinchas en DIGIMOBIL.ES. El m\u00f3vil te deber\u00eda de coger cobertura, en caso contrario entra en selecci\u00f3n de red, desactivar la b\u00fasqueda manual y te conectas a: DIGI 3g o Movistar." },
+      { label: "TK Incidencia 1", lang: "es", text: "Gracias por la espera \u23f3, he reportado tu incidencia, c\u00f3digo de registro __----__. Me disculpo por las molestias ocasionadas; los compa\u00f1eros revisar\u00e1n tu l\u00ednea para que tu servicio funcione con normalidad tan pronto como sea posible. \u00bfTe puedo ayudar con otra consulta o duda?" },
+      { label: "TK Incidencia 2", lang: "es", text: "Gracias por la espera \u23f3. Este es el n\u00famero de la incidencia: XXXXXX. Te llegar\u00e1 un SMS cuando est\u00e9 solucionado. Lamento mucho las molestias ocasionadas. \u00bfPuedo ayudarte con algo m\u00e1s?" },
+      { label: "Cobertura interiores", lang: "es", text: "Siento las molestias que puedas estar experimentando. En espacios interiores como viviendas o locales no podemos garantizar cobertura. Diversos factores como la estructura del edificio, ubicaci\u00f3n o materiales pueden afectar la se\u00f1al. Si experimentas fallos tambi\u00e9n cuando est\u00e1s en la calle, cont\u00e1ctanos en ese momento para revisar la l\u00ednea. Si solo ocurre en interiores, no puede considerarse una incidencia del servicio. \u00bfHay algo m\u00e1s en lo que pueda ayudarte?" }
+    ]
+  },
+  {
+    id: "facturacion", icon: "💶", label: "Facturaci\u00f3n", items: [
+      { label: "Link pago", lang: "es", text: "Si deseas que lo gestionemos por esta v\u00eda, puedo enviarte un enlace de pago por SMS. Para ello necesitar\u00eda que me indiques el nombre completo, el DNI y el n\u00famero de tel\u00e9fono asociado a la factura. (Si no tienes n\u00famero asociado, ind\u00edcame la direcci\u00f3n completa de la fibra.)" },
+      { label: "Pago con link", lang: "es", text: "Gracias por la espera \u23f3, acabo de enviar al n\u00famero facilitado el enlace de pago. \u00bfTienes alguna otra consulta?" },
+      { label: "C\u00f3digo estanco", lang: "es", text: "Gracias por la espera \u23f3, te indico, el codigo es \u2014 y el importe exacto es \u2014. Te llegara un SMS con un link donde puedes visualizar estancos habilitados en tu c\u00f3digo postal. \u00bfPuedo ayudarte en algo m\u00e1s?" },
+      { label: "C\u00f3digo cliente y factura", lang: "es", text: "Gracias por la espera \u23f3, te indico, el c\u00f3digo cliente es ******** y el c\u00f3digo factura ***** (Este c\u00f3digo lo puedes usar todos los meses, te llevar\u00e1 directo al importe que tengas pendiente en ese momento). \u00bfNecesitas que te ayude con alguna otra consulta? \ud83d\ude42" },
+      { label: "Detalle consumo Mi DIGI", lang: "es", text: "Tienes en el APP MI Cuenta DIGI, la opci\u00f3n del Detalle de Consumo de tu servicio; cada mes la informaci\u00f3n est\u00e1 disponible en apartado: Facturas, una vez que lo seleccionas, aparece \"Descargas\" y te ofrece el Detalle de consumo por l\u00ednea contratada.\n\nPasos:\nAbrir la App \u2013 Facturas \u2013 Hist\u00f3rico de Factura \u2013 Visualizar factura de \u2013 Descargar \u2013 Detalle de consumo en PDF" },
+      { label: "Detalle no generado", lang: "es", text: "A\u00fan no se ha generado el detalle de consumo de la factura que se acaba de emitir. Podr\u00e1s consultar este desglose en los 5 primeros d\u00edas h\u00e1biles del mes dentro de tu \u00e1rea de cliente en Mi Cuenta Digi, en el apartado \"Detalle de consumo\"." },
+      { label: "Descargar facturas", lang: "es", text: "Puedes descargar tus facturas desde el \u00e1rea de cliente, ya sea en la app Mi DIGI o desde este enlace:\n\ud83d\udd17 https://midigi.digimobil.es/login" }
+    ]
+  },
+  {
+    id: "roaming", icon: "🌍", label: "Roaming", items: [
+      { label: "FUP cobrado en factura", lang: "es", text: "Te explicamos el procedimiento, el roaming se te comienza a facturar cuando el sistema detecta que en los \u00faltimos cuatro meses has realizado m\u00e1s uso de tu l\u00ednea m\u00f3vil fuera de Espa\u00f1a que dentro de Espa\u00f1a, antes de que se comience a facturar se te notifica por sms la fecha exacta, por lo que no podr\u00e1s hacer uso de una tarifa, tu l\u00ednea se comenzar\u00e1 a facturar por consumo, esta informaci\u00f3n la puedes conseguir en nuestra web apartado legal y apartado roaming \"Condiciones particulares del roaming\"." },
+      { label: "L\u00edmite cr\u00e9dito 0\u20ac", lang: "es", text: "Te confirmamos que hemos modificado el l\u00edmite de cr\u00e9dito en tu l\u00ednea Digi a 0\u20ac. A partir de este momento, cuando realices una llamada o gesti\u00f3n fuera de tu tarifa el tel\u00e9fono te avisar\u00e1 con una locuci\u00f3n indicando que no es posible realizar esta acci\u00f3n.\nSi deseas modificarlo en cualquier momento, puedes hacerlo a trav\u00e9s de Mi Cuenta Digi, o bien contactando con nosotros en Atenci\u00f3n al Cliente." },
+      { label: "Pa\u00edses roaming", lang: "es", text: "Puedes consultar los pa\u00edses en los que dispones de roaming en este enlace bit.ly/DIGI_paises_roaming" }
+    ]
+  },
+  {
+    id: "callback", icon: "📲", label: "Callback", items: [
+      { label: "Programar llamada", lang: "es", text: "Para ayudarte con esta situaci\u00f3n, vamos a programar una llamada por parte de los compa\u00f1eros. Para eso necesito que por favor me indiques el documento de identidad del titular del contrato, un tel\u00e9fono de contacto, y un horario de contacto, dentro del plazo de 9 a 20:30. Tambi\u00e9n puedes gestionarlo ahora mismo o fuera de ese horario llamando al \ud83d\udcde 1200 desde tu DIGI o al \ud83d\udcde 919 120 120 desde otra operadora." }
+    ]
+  },
+  {
+    id: "esim", icon: "💳", label: "eSIM", items: [
+      { label: "Activar eSIM", lang: "es", text: "Para activar la tarjeta eSIM, debes realizarlo desde la aplicaci\u00f3n MI DIGI, dentro de la pesta\u00f1a de \"Servicios\" ver\u00e1s una opci\u00f3n que pone eSIM y debajo debes pulsar en \"Activar\", te solicitar\u00e1 que adjuntes una documentaci\u00f3n, en un plazo de 24 horas, una vez validada esa documentaci\u00f3n recibir\u00e1s un SMS con un enlace para que lo confirmes, posteriormente recibes un correo con un c\u00f3digo QR para finalizar el proceso de activaci\u00f3n de la tarjeta eSIM." },
+      { label: "Incidencia eSIM", lang: "es", text: "Indicarte que para gestiones de eSim tenemos algunas limitaciones en este canal, por lo que es recomendable ponerte en contacto al 1200" },
+      { label: "Duplicado SIM 1", lang: "es", text: "Para solicitar un duplicado de SIM, \u00fanicamente se puede solicitar en un punto de venta de DIGI, deber\u00e1s llevar tu documento de identidad original, el duplicado te lo entregan en el momento sin coste alguno y el plazo de activaci\u00f3n es de 48 horas. \u00bfNecesitas que te ayude con alguna otra consulta?" },
+      { label: "Duplicado SIM 2", lang: "es", text: "Puedes acercarte a un punto de venta DIGI y solicitar el duplicado, es gratuito y te lo entregan en el momento y se activa de 24/48hrs. en el siguiente enlace puedes consultar los puntos de venta DIGI https://www.digimobil.es/puntosdeventa \u00bfDeseas que la bloquee?" }
+    ]
+  },
+  {
+    id: "titular", icon: "🔄", label: "Cambio de Titular", items: [
+      { label: "Solicitar correo", lang: "es", text: "Para gestionar el cambio de titular ind\u00edcame un correo electr\u00f3nico y te env\u00edo los formularios que debes cumplimentar y las instrucciones para rellenarlos." },
+      { label: "Docs enviados", lang: "es", text: "Gracias por la espera \u23f3, ya te he enviado la documentaci\u00f3n. Necesitamos que nos env\u00edes la documentaci\u00f3n cumplimentada, firmada por ti y por el nuevo titular, junto con la fotocopia de los documentos de identidad (por ambas caras)." }
+    ]
+  },
+  {
+    id: "portabilidad", icon: "📡", label: "Portabilidades", items: [
+      { label: "ICCID incorrecto", lang: "es", text: "En este caso desde tu operador actual han rechazado la solicitud porque nos hace falta el ICCID de la l\u00ednea a portar. \u00bfPuedes facilitarme ese dato?" },
+      { label: "Titular incorrecto", lang: "es", text: "En este caso desde tu operador actual han rechazado la solicitud por titular incorrecto, es decir el titular en la otra compa\u00f1\u00eda es diferente al de DIGI. \u00bfPuedes facilitarme los datos del titular correcto?" }
+    ]
+  },
+  {
+    id: "baja", icon: "❌", label: "Baja", items: [
+      { label: "Baja servicios", lang: "es", text: "Para dar de baja tus servicios, has de contactar por tel\u00e9fono o por correo electr\u00f3nico. Puedes llamar al \ud83d\udcde 1200 desde tu DIGI o al \ud83d\udcde 919 120 120 desde otra operadora, o solicitarla enviando un correo electr\u00f3nico a atencionalcliente@digimobil.es. \u00bfTe puedo ayudar en algo m\u00e1s? \ud83d\ude42" },
+      { label: "Baja fibra", lang: "es", text: "Para dar de baja tu Fibra, has de contactar por tel\u00e9fono o por correo electr\u00f3nico. Puedes llamar al \ud83d\udcde 1200 desde tu DIGI o al \ud83d\udcde 919 120 120 desde otra operadora, o solicitarla enviando un correo electr\u00f3nico a atencionalcliente@digimobil.es. Tambi\u00e9n puede llamarte un compa\u00f1ero si me indicas un tel\u00e9fono y un horario de contacto \ud83d\ude42" }
+    ]
+  },
+  {
+    id: "duplicadosim", icon: "📲", label: "Duplicado SIM", items: [
+      { label: "Duplicado SIM", lang: "es", text: "El duplicado de la SIM debe solicitarlo el titular de la l\u00ednea con su documento de identidad, en cualquiera de nuestros puntos de venta autorizados. El plazo de validaci\u00f3n es de 24 a 48 horas.\n\ud83d\udcf2 Te dejo el enlace para que puedas revisar las direcciones de nuestros puntos de venta https://www.digimobil.es/puntosdeventa" }
+    ]
+  }
+];
+
+let currentCat = 'ALL';
+let currentLang = 'all';
+let searchTerm = '';
+let toastTimer = null;
+
+function esc(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function hl(text, term) {
+  if (!term) return esc(text);
+  const re = new RegExp('(' + term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi');
+  return esc(text).replace(re, '<mark>$1</mark>');
+}
+
+function copy(text, el, btnEl) {
+  navigator.clipboard.writeText(text).then(() => {
+    if (el) el.classList.add('copied');
+    if (btnEl) { btnEl.classList.add('ok'); btnEl.innerHTML = '✓ Copiado'; }
+    showToast();
+    setTimeout(() => {
+      if (el) el.classList.remove('copied');
+      if (btnEl) { btnEl.classList.remove('ok'); btnEl.innerHTML = '📋 Copiar'; }
+    }, 2000);
+  });
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
+}
+
+function renderQuick() {
+  const bar = document.getElementById('quickBar');
+  let html = '<span class="quick-label">⚡ Rápido</span>';
+  QUICK.forEach((q, i) => {
+    html += `<button class="quick-btn" id="qb${i}" onclick="copyQuick(${i})">${q.label}</button>`;
+  });
+  bar.innerHTML = html;
+}
+
+function copyQuick(i) {
+  const q = QUICK[i];
+  const btn = document.getElementById('qb' + i);
+  navigator.clipboard.writeText(q.text).then(() => {
+    btn.classList.add('copied');
+    showToast();
+    setTimeout(() => btn.classList.remove('copied'), 2000);
+  });
+}
+
+function getFiltered() {
+  let results = [];
+  const cats = currentCat === 'ALL' ? CATS : CATS.filter(c => c.id === currentCat);
+  cats.forEach(cat => {
+    cat.items.forEach(item => {
+      if (currentLang !== 'all' && item.lang !== currentLang) return;
+      if (searchTerm && !item.text.toLowerCase().includes(searchTerm.toLowerCase()) && !item.label.toLowerCase().includes(searchTerm.toLowerCase())) return;
+      results.push({ ...item, catId: cat.id, catLabel: cat.label, catIcon: cat.icon });
+    });
+  });
+  return results;
+}
+
+function renderSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const allCount = CATS.reduce((s, c) => s + c.items.filter(i => currentLang === 'all' || i.lang === currentLang).length, 0);
+  let html = `<div class="cat-section-label">Categorías</div>`;
+  html += `<button class="cat-btn ${currentCat==='ALL'?'active':''}" onclick="selectCat('ALL')">
+    <span class="cat-name">📂 Todas</span><span class="cat-badge">${allCount}</span></button>`;
+  CATS.forEach(cat => {
+    const count = cat.items.filter(i => currentLang === 'all' || i.lang === currentLang).length;
+    html += `<button class="cat-btn ${currentCat===cat.id?'active':''}" onclick="selectCat('${cat.id}')">
+      <span class="cat-name">${cat.icon} ${cat.label}</span><span class="cat-badge">${count}</span></button>`;
+  });
+  sidebar.innerHTML = html;
+}
+
+function renderContent() {
+  const content = document.getElementById('content');
+  const filtered = getFiltered();
+  document.getElementById('stats').textContent = `${filtered.length} plantillas`;
+
+  if (!filtered.length) {
+    content.innerHTML = `<div class="empty"><div class="ico">🔍</div><p>No se encontraron plantillas</p></div>`;
+    return;
+  }
+
+  const grouped = {};
+  filtered.forEach(item => {
+    const key = item.catId;
+    if (!grouped[key]) grouped[key] = { label: item.catLabel, icon: item.catIcon, items: [] };
+    grouped[key].items.push(item);
+  });
+
+  let html = '';
+  Object.values(grouped).forEach(group => {
+    html += `<div class="section-header">${group.icon} ${group.label} <span class="cnt">${group.items.length}</span></div>`;
+    html += '<div class="cards">';
+    group.items.forEach((item, idx) => {
+      const id = `c-${item.catId}-${idx}`;
+      html += `<div class="card" id="${id}" onclick="handleCard(event,'${id}',${JSON.stringify(item.text)})">
+        <div class="card-top">
+          <span class="card-tag ${item.lang}">${item.lang.toUpperCase()}</span>
+          <div style="flex:1">
+            <div class="card-label">${esc(item.label)}</div>
+            <div class="card-text">${hl(item.text, searchTerm)}</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button class="btn-sm" onclick="event.stopPropagation();toggleExpand('${id}')" >⬇ Ver más</button>
+          <button class="btn-sm" id="btn-${id}" onclick="event.stopPropagation();copyCard('${id}',${JSON.stringify(item.text)})">📋 Copiar</button>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+  });
+  content.innerHTML = html;
+}
+
+function handleCard(e, id, text) {
+  const card = document.getElementById(id);
+  const btn = document.getElementById('btn-' + id);
+  copy(text, card, btn);
+}
+
+function copyCard(id, text) {
+  const card = document.getElementById(id);
+  const btn = document.getElementById('btn-' + id);
+  copy(text, card, btn);
+}
+
+function toggleExpand(id) {
+  const card = document.getElementById(id);
+  const btn = card.querySelector('.btn-sm');
+  card.classList.toggle('expanded');
+  btn.innerHTML = card.classList.contains('expanded') ? '⬆ Ver menos' : '⬇ Ver más';
+}
+
+function selectCat(id) {
+  currentCat = id;
+  renderSidebar();
+  renderContent();
+}
+
+function setLang(lang, btn) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSidebar();
+  renderContent();
+}
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchTerm = e.target.value.trim();
+  if (searchTerm) currentCat = 'ALL';
+  renderSidebar();
+  renderContent();
+});
+
+renderQuick();
+renderSidebar();
+renderContent();
+</script>
+</body>
+</html>
